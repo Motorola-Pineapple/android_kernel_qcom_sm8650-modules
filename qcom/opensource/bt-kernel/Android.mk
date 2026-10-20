@@ -11,10 +11,6 @@ BT_SELECT += CONFIG_BTFM_CODEC=m
 BT_SELECT += CONFIG_BTFM_SWR=m
 endif
 
-ifneq ($(call is-board-platform-in-list, niobe anorak61 neo61 pitti seraph blair), true)
-BT_SELECT += CONFIG_I2C_RTC6226_QCA=m
-endif
-
 BT_SELECT += CONFIG_BTFM_SLIM=m
 
 ifeq ($(TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE), true)
