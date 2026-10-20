@@ -439,11 +439,8 @@ struct dsi_panel {
 	bool ulps_suspend_enabled;
 	bool allow_phy_power_off;
 	bool reset_gpio_always_on;
-<<<<<<< HEAD:qcom/opensource/display-drivers/msm/dsi/dsi_panel.h
 	bool calibration_enabled;
-=======
 	bool need_execute_shutdown;
->>>>>>> 12e3902c1fa5ed788dcb24e247bf0ed3074d0056:msm/dsi/dsi_panel.h
 	atomic_t esd_recovery_pending;
 
 	bool panel_initialized;
@@ -465,10 +462,8 @@ struct dsi_panel {
 	enum dsi_panel_physical_type panel_type;
 
 	struct dsi_panel_ops panel_ops;
-<<<<<<< HEAD:qcom/opensource/display-drivers/msm/dsi/dsi_panel.h
 	struct dsi_panel_calib_data calib_data;
 	struct dsi_panel_i2c_config i2c_config;
-=======
 	bool esd_utag_enable;
 	u64 panel_id;
 	u64 panel_ver;
@@ -504,7 +499,6 @@ struct dsi_panel {
 	int enable_sf_brightnesszone;
 	bool panel_trueaod_state;
 	bool dc_ignore_config;
->>>>>>> 12e3902c1fa5ed788dcb24e247bf0ed3074d0056:msm/dsi/dsi_panel.h
 };
 
 bool dsi_display_all_displays_dead(void);

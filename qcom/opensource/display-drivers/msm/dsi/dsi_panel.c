@@ -4724,10 +4724,8 @@ static int dsi_panel_parse_esd_config(struct dsi_panel *panel)
 		esd_mode = "bta_trigger";
 	} else if (panel->esd_config.status_mode ==  ESD_MODE_PANEL_TE) {
 		esd_mode = "te_check";
-<<<<<<< HEAD:qcom/opensource/display-drivers/msm/dsi/dsi_panel.c
 	} else if (panel->esd_config.status_mode ==  ESD_MODE_SW_SIM_SUCCESS) {
 		esd_mode = "sim_success";
-=======
 	} else if (panel->esd_config.status_mode == ESD_MODE_TE_CHK_REG_RD) {
 		rc = dsi_panel_parse_esd_reg_read_configs(panel);
 		if (rc) {
@@ -4735,7 +4733,6 @@ static int dsi_panel_parse_esd_config(struct dsi_panel *panel)
 			goto error;
 		} else
 			esd_mode = "te_chk_reg_rd";
->>>>>>> 12e3902c1fa5ed788dcb24e247bf0ed3074d0056:msm/dsi/dsi_panel.c
 	}
 
 	DSI_DEBUG("ESD enabled with mode: %s\n", esd_mode);
@@ -5106,7 +5103,6 @@ static void dsi_panel_setup_vm_ops(struct dsi_panel *panel, bool trusted_vm_env)
 	}
 }
 
-<<<<<<< HEAD:qcom/opensource/display-drivers/msm/dsi/dsi_panel.c
 static int dsi_panel_parse_calib_data(struct dsi_panel *panel,
 			char *raw_calib_data_head, size_t data_size)
 {
@@ -5295,7 +5291,10 @@ error:
 		kfree(cmds[i].data);
 		cmds[i].data = NULL;
 		cmds[i].len = 0;
-=======
+    }
+    return rc;
+}
+
 static int dsi_panel_parse_param_prop(struct dsi_panel *panel,
 				struct device_node *of_node, u32 panel_idx)
 {
@@ -5451,12 +5450,10 @@ static int dsi_panel_parse_mot_panel_config(struct dsi_panel *panel,
 	if(rc){
            DSI_INFO("qcom,mdss-dsi-panel-sf-brightnesszone-enable not found, set value 0xF\n");
            panel->enable_sf_brightnesszone = 0xF;
->>>>>>> 12e3902c1fa5ed788dcb24e247bf0ed3074d0056:msm/dsi/dsi_panel.c
 	}
 	return rc;
 }
 
-<<<<<<< HEAD:qcom/opensource/display-drivers/msm/dsi/dsi_panel.c
 static void dsi_panel_i2c_free_config(struct dsi_panel *panel)
 {
 	u32 i;
@@ -5596,7 +5593,7 @@ static int dsi_panel_i2c_tx_cmd_set(struct dsi_panel *panel)
 		}
 	}
 	return rc;
-=======
+}
 static int dsi_panel_get_pwr_mode(struct dsi_panel *panel, u8 *val)
 {
 	int rc = 0;
@@ -5635,8 +5632,6 @@ static int dsi_panel_get_pwr_mode(struct dsi_panel *panel, u8 *val)
 	*val = rx_buf & 0xFF;
 end:
 	return rc;
-
->>>>>>> 12e3902c1fa5ed788dcb24e247bf0ed3074d0056:msm/dsi/dsi_panel.c
 }
 
 struct dsi_panel *dsi_panel_get(struct device *parent,
