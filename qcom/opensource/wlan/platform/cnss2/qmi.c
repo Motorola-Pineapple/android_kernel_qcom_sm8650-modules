@@ -884,7 +884,7 @@ static int cnss_get_bdf_file_name(struct cnss_plat_data *plat_priv,
 			cnss_pr_dbg("filename_tmp:%s len:%d\n",
 				    filename_tmp, filename_len);
 		// Support loading different bdwlan.elf
-		if (selectFileNameByProduct(plat_priv, filename_tmp) > 0) {
+		} else if (selectFileNameByProduct(plat_priv, filename_tmp) > 0) {
 			cnss_pr_dbg("%s: Using %s for %s\n",
 				    __func__, filename_tmp, device_ptr);
 		/* Board ID will be equal or less than 0xFF in GF mask case */
