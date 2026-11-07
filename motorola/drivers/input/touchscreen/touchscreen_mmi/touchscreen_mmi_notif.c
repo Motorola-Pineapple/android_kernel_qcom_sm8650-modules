@@ -464,8 +464,22 @@ static void ts_mmi_worker_func(struct work_struct *w)
 				break;
 
 		case TS_MMI_SET_GESTURES:
-			if (touch_cdev->touch_powered)
+			/* Panel is active: new gestures apply on the next suspend */
+			if (!atomic_read(&touch_cdev->touch_stopped))
 				break;
+
+			/*
+			 * Panel is already suspended. Gestures are often enabled right
+			 * after the display goes off (e.g. by the doze double tap sensor),
+			 * when the controller has already been put into deep sleep but is
+			 * still powered. Redo the suspend so it picks gesture mode, instead
+			 * of dropping the request and leaving the panel in deep sleep.
+			 */
+			if (touch_cdev->touch_powered) {
+				ts_mmi_queued_resume(touch_cdev);
+				ts_mmi_queued_stop(touch_cdev);
+				break;
+			}
 
 			ts_mmi_queued_power_on(touch_cdev);
 			ts_mmi_queued_resume(touch_cdev);
