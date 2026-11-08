@@ -327,7 +327,7 @@ static void fts_gesture_report(struct input_dev *input_dev, int gesture_id)
             }
         /* report single tap */
         } else if (gesture == KEY_GESTURE_F1) {
-            if (fts_data->imports && fts_data->imports->report_gesture) {
+            if (fts_data->imports && fts_data->imports->report_gesture_self) {
                 struct gesture_event_data event;
 
                 FTS_INFO("invoke imported report single tap gesture function\n");
@@ -335,7 +335,7 @@ static void fts_gesture_report(struct input_dev *input_dev, int gesture_id)
                 event.evdata.x = le16_to_cpup((__le16 *)fts_gesture_data.coordinate_x);
                 event.evdata.y = le16_to_cpup((__le16 *)fts_gesture_data.coordinate_y);
                 /* call class method */
-                fts_data->imports->report_gesture(&event);
+                fts_data->imports->report_gesture_self(&event, fts_data->input_dev);
                 ++report_cnt;
             }
         }
